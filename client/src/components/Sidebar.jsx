@@ -8,9 +8,9 @@ export default function Sidebar({ open = true, onClose }) {
   return (
     <aside className={`sidebar ${open ? 'sidebar--open' : ''}`}>
       <div className="sidebar__brand">
-        <div className="sidebar__logo">IM</div>
+        <div className="sidebar__logo"><img src="/logo.png" alt="IM" style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '50%' }} /></div>
         <div>
-          <strong>Inventory Matrix</strong>
+          <strong>Inventory Management</strong>
           <span>Control everything in one place</span>
         </div>
         <button type="button" className="icon-btn sidebar__close" onClick={onClose}>

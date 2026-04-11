@@ -2,18 +2,18 @@
 
 :root {
   color-scheme: light;
-  --bg-0: #f8fafc;
-  --bg-1: #f1f5f9;
-  --bg-2: #e2e8f0;
+  --bg-0: #f2efe8;
+  --bg-1: #ebe5dc;
+  --bg-2: #dfd8cd;
   --surface: rgba(255, 255, 255, 0.95);
   --surface-strong: #ffffff;
   --surface-soft: rgba(0, 0, 0, 0.03);
   --line: rgba(15, 23, 42, 0.08);
   --line-strong: rgba(15, 23, 42, 0.15);
-  --text: #0f172a;
-  --muted: #64748b;
-  --cyan: #0284c7;
-  --blue: #2563eb;
+  --text: #18181b;
+  --muted: #52525b;
+  --cyan: #0a4f3f;
+  --blue: #0d5d4d;
   --green: #059669;
   --amber: #d97706;
   --red: #dc2626;
@@ -40,21 +40,8 @@ body {
   min-height: 100vh;
   color: var(--text);
   font-family: 'Plus Jakarta Sans', sans-serif;
-  background-color: #f6f8fb;
-  background-image:
-    radial-gradient(at 0% 0%, rgba(37, 99, 235, 0.15) 0px, transparent 50%),
-    radial-gradient(at 100% 0%, rgba(14, 165, 233, 0.15) 0px, transparent 50%),
-    radial-gradient(at 100% 100%, rgba(139, 92, 246, 0.12) 0px, transparent 50%),
-    radial-gradient(at 0% 100%, rgba(16, 185, 129, 0.08) 0px, transparent 50%);
-  background-size: 200% 200%;
-  animation: ambientMesh 24s ease infinite;
+  background-color: var(--bg-0);
   overflow-x: hidden;
-}
-
-@keyframes ambientMesh {
-  0% { background-position: 0% 0%; }
-  50% { background-position: 100% 100%; }
-  100% { background-position: 0% 0%; }
 }
 
 body::before {
@@ -198,7 +185,7 @@ p {
   text-transform: uppercase;
   letter-spacing: 0.18em;
   font-size: 0.72rem;
-  color: rgba(233, 244, 255, 0.72);
+  color: var(--blue);
 }
 
 .auth-hero h1 {
@@ -321,7 +308,8 @@ p {
 
 .field__label {
   font-size: 0.86rem;
-  color: rgba(237, 244, 255, 0.8);
+  color: var(--text);
+  font-weight: 500;
 }
 
 .field__input {
@@ -408,9 +396,11 @@ p {
 }
 
 .btn--primary {
-  background: linear-gradient(135deg, var(--blue), var(--cyan));
-  color: #ffffff;
-  box-shadow: 0 12px 24px rgba(37, 99, 235, 0.22);
+  background: #d4b4e5;
+  color: #18181b;
+  border: 1px solid #18181b;
+  font-weight: 500;
+  box-shadow: none;
 }
 
 .btn--ghost {

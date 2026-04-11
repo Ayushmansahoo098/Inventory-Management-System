@@ -14,10 +14,14 @@ import Reports from './pages/Reports.jsx';
 import Users from './pages/Users.jsx';
 import Profile from './pages/Profile.jsx';
 
+import Cursor from './components/Cursor.jsx';
+
 export default function App() {
   return (
-    <Routes>
-      <Route
+    <>
+      <Cursor />
+      <Routes>
+        <Route
         path="/login"
         element={
           <PublicRoute>
@@ -63,7 +67,8 @@ export default function App() {
       </Route>
 
       <Route path="*" element={<Navigate to="/dashboard" replace />} />
-    </Routes>
+      </Routes>
+    </>
   );
 }
 

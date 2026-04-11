@@ -1,0 +1,31 @@
+body, a, button, input, textarea, select, label, [role="button"], .auth-card, .btn {
+  cursor: none !important;
+}
+
+.custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  background-color: var(--blue);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 999999;
+  will-change: transform;
+  margin: -5px 0 0 -5px; /* Centers the dot precisely under the native mouse tip */
+  transition: width 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), 
+              height 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), 
+              margin 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+              background-color 0.25s ease,
+              border 0.25s ease;
+}
+
+.custom-cursor--hover {
+  width: 32px;
+  height: 32px;
+  margin: -16px 0 0 -16px;
+  background-color: rgba(13, 93, 77, 0.15); /* Soft translucent fill */
+  border: 1px solid var(--blue);
+  backdrop-filter: blur(2px);
+}

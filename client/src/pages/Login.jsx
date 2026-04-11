@@ -86,14 +86,46 @@ export default function Login() {
       <AnimatedBackground />
       <section className="auth-page__panel auth-page__panel--left" style={{ zIndex: 10 }}>
         <div className="auth-brand">
-          <div className="auth-brand__mark">IM</div>
+          <div className="auth-brand__mark"><img src="/logo.png" alt="IM" style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '50%' }} /></div>
           <div>
-            <strong>Inventory Matrix</strong>
-            <span>Strict-teacher ready, polished, and fully connected.</span>
+            <strong>Inventory Management</strong>
           </div>
         </div>
 
         <ConveyorAnimation />
+
+        <div style={{ marginTop: 'auto', padding: '24px 0', width: '100%' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '20px' }}>
+            <div style={{ display: 'flex', padding: '4px', background: 'rgba(255,255,255,0.8)', borderRadius: '30px', boxShadow: '0 2px 10px rgba(0,0,0,0.05)' }}>
+              {[1, 2, 3, 4].map(i => (
+                <div key={i} style={{ 
+                  width: '36px', height: '36px', borderRadius: '50%', 
+                  background: `hsl(${210 + i * 15}, 80%, 65%)`, 
+                  border: '2px solid white', marginLeft: i === 1 ? 0 : '-12px',
+                  display: 'flex', alignItems: 'center', justifyContent: 'center',
+                  color: 'white', fontSize: '11px', fontWeight: 'bold'
+                }}>U{i}</div>
+              ))}
+            </div>
+            <div>
+              <div style={{ fontWeight: '600', fontSize: '1rem', color: 'var(--text)' }}>10,000+ Active Users</div>
+              <div style={{ fontSize: '0.85rem', color: 'var(--text-light)' }}>Trusted by global enterprises</div>
+            </div>
+          </div>
+          
+          <div style={{ padding: '20px', background: 'rgba(255, 255, 255, 0.7)', borderRadius: '16px', border: '1px solid rgba(255,255,255,0.8)', backdropFilter: 'blur(12px)', boxShadow: '0 8px 32px rgba(0,0,0,0.04)' }}>
+            <div style={{ display: 'flex', gap: '4px', marginBottom: '8px', color: '#f59e0b' }}>
+              ★ ★ ★ ★ ★
+            </div>
+            <p style={{ margin: 0, fontSize: '0.95rem', fontStyle: 'italic', color: 'var(--text)', lineHeight: 1.5 }}>
+              "Inventory management transformed our supply chain logistics. Smooth, reliable, and lightning-fast to use on a daily basis."
+            </p>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginTop: '12px' }}>
+              <div style={{ width: '32px', height: '32px', borderRadius: '50%', background: 'var(--blue)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white', fontWeight: 'bold', fontSize: '12px' }}>SJ</div>
+              <strong style={{ fontSize: '0.85rem', color: 'var(--text-dark)' }}>Sarah Jenkins <span style={{ fontWeight: 'normal', color: 'var(--text-light)' }}>— Supply Chain Director</span></strong>
+            </div>
+          </div>
+        </div>
 
       </section>
 
@@ -125,6 +157,12 @@ export default function Login() {
             {error && <div className="alert alert--error">{error}</div>}
 
             <form className="form-grid" onSubmit={handleSubmit}>
+              <div style={{ display: 'flex', alignItems: 'center', margin: '4px 0 16px', opacity: 0.6 }}>
+                <div style={{ flex: 1, height: '1px', background: 'var(--line)' }}></div>
+                <span style={{ padding: '0 12px', fontSize: '0.85rem', color: 'var(--text-light)' }}>Log in with email</span>
+                <div style={{ flex: 1, height: '1px', background: 'var(--line)' }}></div>
+              </div>
+
               <FormField
                 label="Email address"
                 name="email"

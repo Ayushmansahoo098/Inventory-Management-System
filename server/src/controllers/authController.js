@@ -14,7 +14,12 @@ const signToken = (userId, rememberMe = false) =>
 export const registerValidators = [
   body('name').trim().notEmpty().withMessage('Name is required'),
   body('email').isEmail().withMessage('A valid email is required').normalizeEmail(),
-  body('password').isLength({ min: 6 }).withMessage('Password must be at least 6 characters long')
+  body('password')
+    .isLength({ min: 8 }).withMessage('Password must be at least 8 characters long')
+    .matches(/(?=.*[a-z])/).withMessage('Password must contain at least one lowercase letter')
+    .matches(/(?=.*[A-Z])/).withMessage('Password must contain at least one uppercase letter')
+    .matches(/(?=.*\d)/).withMessage('Password must contain at least one number')
+    .matches(/(?=.*[\W_])/).withMessage('Password must contain at least one special character')
 ];
 
 export const loginValidators = [
@@ -29,7 +34,12 @@ export const profileValidators = [
 
 export const passwordValidators = [
   body('currentPassword').notEmpty().withMessage('Current password is required'),
-  body('newPassword').isLength({ min: 6 }).withMessage('New password must be at least 6 characters long')
+  body('newPassword')
+    .isLength({ min: 8 }).withMessage('New password must be at least 8 characters long')
+    .matches(/(?=.*[a-z])/).withMessage('Password must contain at least one lowercase letter')
+    .matches(/(?=.*[A-Z])/).withMessage('Password must contain at least one uppercase letter')
+    .matches(/(?=.*\d)/).withMessage('Password must contain at least one number')
+    .matches(/(?=.*[\W_])/).withMessage('Password must contain at least one special character')
 ];
 
 export const register = asyncHandler(async (req, res) => {

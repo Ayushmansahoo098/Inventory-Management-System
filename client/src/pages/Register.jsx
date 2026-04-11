@@ -23,6 +23,15 @@ export default function Register() {
     setForm((current) => ({ ...current, [name]: value }));
   };
 
+  const validatePassword = (password) => {
+    if (password.length < 8) return 'Password must be at least 8 characters long';
+    if (!/(?=.*[a-z])/.test(password)) return 'Password must contain at least one lowercase letter';
+    if (!/(?=.*[A-Z])/.test(password)) return 'Password must contain at least one uppercase letter';
+    if (!/(?=.*\d)/.test(password)) return 'Password must contain at least one number';
+    if (!/(?=.*[\W_])/.test(password)) return 'Password must contain at least one special character';
+    return null;
+  };
+
   const handleSubmit = async (event) => {
     event.preventDefault();
     setError('');
@@ -31,6 +40,13 @@ export default function Register() {
       const message = 'Passwords do not match';
       setError(message);
       toastError(message);
+      return;
+    }
+
+    const pwdError = validatePassword(form.password);
+    if (pwdError) {
+      setError(pwdError);
+      toastError(pwdError);
       return;
     }
 
@@ -56,10 +72,9 @@ export default function Register() {
       <AnimatedBackground />
       <section className="auth-page__panel auth-page__panel--left">
         <div className="auth-brand">
-          <div className="auth-brand__mark">IM</div>
+          <div className="auth-brand__mark"><img src="/logo.png" alt="IM" style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '50%' }} /></div>
           <div>
-            <strong>Inventory Matrix</strong>
-            <span>Fresh staff accounts with proper auth flow.</span>
+            <strong>Inventory Management</strong>
           </div>
         </div>
         <div className="auth-hero">
